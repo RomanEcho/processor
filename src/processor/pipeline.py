@@ -137,6 +137,12 @@ def process_observation(session: Session, config: Config, job: Job) -> int:
     session.commit()
     f.close()
 
+    import shutil
+
+    obs_dir = file_path.parent
+    shutil.rmtree(obs_dir, ignore_errors=True)
+    log.info("Cleaned spool dir %s", obs_dir)
+
     log.info(
         "Processed %s: %d sources in %.1fs",
         obs_id,
