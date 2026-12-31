@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "romanecho-processor"
+version = "0.1.0"
+description = "Scientific image processing and photometry for Roman WFI observations"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = [
+    "asdf>=3.0",
+    "roman-datamodels>=0.21",
+    "astropy>=6.0",
+    "photutils>=2.0",
+    "numpy>=1.26",
+    "scipy>=1.14",
+    "sqlalchemy>=2.0",
+    "psycopg[binary]>=3.2",
+    "boto3>=1.35",
+    "pydantic>=2.0",
+    "Pillow>=11.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "black>=24.0",
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "isort>=5.13",
+]
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+
+[tool.isort]
+profile = "black"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
