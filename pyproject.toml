@@ -32,6 +32,9 @@ dev = [
     "isort>=5.13",
 ]
 
+[tool.hatch.build.targets.wheel]
+packages = ["src/processor"]
+
 [tool.black]
 line-length = 88
 
